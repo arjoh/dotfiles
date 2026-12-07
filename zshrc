@@ -1,5 +1,12 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
+if [[ -d "$HOME/bin" ]]; then
+   path+=($HOME/bin)
+fi
+
+if [[ -d "$HOME/.local/bin" ]]; then
+   path+=($HOME/.local/bin)
+fi
 
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
@@ -77,14 +84,15 @@ plugins=(
   docker
   docker-compose
   extract
+  gh
   git
 #  git-flow
-  github
+#  github
   kubectl
   npm
   nvm
   pip
-  poetry
+#  poetry
   python
   rbenv
   vscode
@@ -102,11 +110,8 @@ else
   SHORT_HOST=${HOST/.*/}
 fi
 
-if [[ -f "$ZSH_CUSTOM/zshrc/$SHORT_HOST.zsh"  ]]; then
-  source "$ZSH_CUSTOM/zshrc/$SHORT_HOST.zsh"
-fi
-
-source $ZSH/oh-my-zsh.sh
+source "$ZSH_CUSTOM/zshrc/preload.zsh"
+source "$ZSH/oh-my-zsh.sh"
 
 # User configuration
 
@@ -133,13 +138,7 @@ export LANG=en_US.UTF-8
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-if [[ -d "$HOME/bin" ]]; then
-   path+=($HOME/bin)
-fi
 
-if [[ -d "$HOME/.local/bin" ]]; then
-   path+=($HOME/.local/bin)
-fi
 
 ZSHRC="$HOME/.zshrc"
 DOTFILES="$HOME/dotfiles"
