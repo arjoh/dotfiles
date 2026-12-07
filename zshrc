@@ -110,7 +110,8 @@ else
   SHORT_HOST=${HOST/.*/}
 fi
 
-source $ZSH/oh-my-zsh.sh
+source "$ZSH_CUSTOM/zshrc/preload.zsh"
+source "$ZSH/oh-my-zsh.sh"
 
 # User configuration
 
